@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h2>Citas</h2>
+
+<a href="/citas/crear/" class="btn btn-primary mb-3">Nueva Cita</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Cliente</th>
+        <th>Mascota</th>
+        <th>Peluquero</th>
+        <th>Fecha</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for c in citas %}
+    <tr>
+        <td>{{ c.cliente.nombre }}</td>
+        <td>{{ c.mascota.nombre }}</td>
+        <td>{{ c.peluquero.nombre }}</td>
+        <td>{{ c.fecha }}</td>
+        <td>{{ c.horaInicio }}</td>
+        <td>{{ c.horaFin }}</td>
+        <td>
+            <a class="btn btn-warning btn-sm" href="/citas/editar/{{ c.id }}/">Editar</a>
+            <a class="btn btn-danger btn-sm" href="/citas/eliminar/{{ c.id }}/">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

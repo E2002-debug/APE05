@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h2>Mascotas</h2>
+
+<a href="/mascotas/crear/" class="btn btn-primary mb-3">Nueva Mascota</a>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Dueño</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for m in mascotas %}
+    <tr>
+        <td>{{ m.nombre }}</td>
+        <td>{{ m.tipo }}</td>
+        <td>{{ m.cliente.nombre }}</td>
+        <td>
+            <a class="btn btn-warning btn-sm" href="/mascotas/editar/{{ m.id }}/">Editar</a>
+            <a class="btn btn-danger btn-sm" href="/mascotas/eliminar/{{ m.id }}/">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
